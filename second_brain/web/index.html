@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Second Brain · LKNZMZD</title>
+  <link rel="stylesheet" href="/assets/workspace.css">
+  <script defer src="/assets/workspace.js"></script>
+</head>
+<body>
+  <section id="gate" class="gate">
+    <div class="gate-card">
+      <div class="brand-mark">SB<span>.</span></div>
+      <p class="eyebrow">LKNZMZD / SECOND BRAIN</p>
+      <h1>Unlock your knowledge.</h1>
+      <p>Your private workspace lives on this machine. Enter the owner token to continue.</p>
+      <form id="unlock-form">
+        <label for="token">Owner token</label>
+        <input id="token" type="password" autocomplete="off" required placeholder="SECOND_BRAIN_TOKEN">
+        <button class="primary" type="submit">Unlock workspace</button>
+      </form>
+      <p id="gate-status" role="status" class="message"></p>
+      <a href="/docs">API documentation</a>
+    </div>
+  </section>
+  <div id="workspace" class="layout" hidden>
+    <aside class="nav">
+      <div class="brand"><div class="brand-mark">SB<span>.</span></div><div><strong>SECOND BRAIN</strong><small>LKNZMZD / v0.2.0</small></div></div>
+      <button id="new-note" class="primary">＋ New knowledge</button>
+      <div class="nav-group">
+        <p class="eyebrow">WORKSPACE</p>
+        <button class="nav-item active" data-view="all">All knowledge <span id="count-all">0</span></button>
+        <button class="nav-item" data-view="pinned">Pinned <span id="count-pinned">0</span></button>
+        <button class="nav-item" data-view="favorite">Favorites <span id="count-favorites">0</span></button>
+        <button class="nav-item" data-view="idea">Idea vault <span id="count-ideas">0</span></button>
+        <button class="nav-item" data-view="research">Research <span id="count-research">0</span></button>
+        <button class="nav-item" data-view="activity">Activity</button>
+      </div>
+      <div class="nav-group">
+        <p class="eyebrow">PROJECTS</p>
+        <div id="projects"></div>
+      </div>
+      <div class="nav-foot"><span class="dot"></span> Local workspace <button id="lock">Lock</button></div>
+    </aside>
+    <main class="library">
+      <header class="library-header">
+        <p class="eyebrow">PERSONAL KNOWLEDGE</p>
+        <h1 id="view-title">All knowledge</h1>
+        <label for="search" class="sr-only">Search knowledge</label>
+        <input id="search" type="search" placeholder="Search title, text, source, tags…" maxlength="500">
+        <div id="filters" class="filters">
+          <label for="kind-filter" class="sr-only">Knowledge type</label>
+          <select id="kind-filter"><option value="">All types</option><option value="note">Note</option><option value="idea">Idea</option><option value="research">Research</option></select>
+          <label for="tag-filter" class="sr-only">Exact tag</label>
+          <input id="tag-filter" placeholder="Filter by tag" maxlength="80">
+        </div>
+      </header>
+      <div id="list" class="note-list" aria-label="Knowledge results"></div>
+      <div id="pager" class="pager"><button id="prev">Previous</button><span id="page-label"></span><button id="next">Next</button></div>
+      <p id="list-status" role="status" class="message"></p>
+    </main>
+    <section class="editor" aria-label="Knowledge editor">
+      <div id="empty" class="empty"><span class="empty-icon">✳</span><h2>Make room for ideas.</h2><p>Select a record or capture something new.</p><button id="empty-new" class="primary">Create knowledge</button></div>
+      <form id="editor-form" hidden>
+        <div class="editor-top"><span id="editor-caption" class="eyebrow">NEW RECORD</span><div class="toolbar"><button type="button" id="pin" aria-pressed="false">Pin</button><button type="button" id="favorite" aria-pressed="false">★ Favorite</button></div></div>
+        <label for="title" class="sr-only">Title</label>
+        <input id="title" required maxlength="240" placeholder="Untitled knowledge" class="title-input">
+        <div class="metadata">
+          <div><label for="kind">Type</label><select id="kind"><option value="note">Note</option><option value="idea">Idea</option><option value="research">Research</option></select></div>
+          <div><label for="project">Project</label><input id="project" maxlength="100" placeholder="e.g. Robotics"></div>
+          <div><label for="tags">Tags (comma-separated)</label><input id="tags" placeholder="engineering, design"></div>
+          <div><label for="source">Source</label><input id="source" maxlength="2000" placeholder="URL or reference"></div>
+        </div>
+        <div class="tabs"><button class="active" id="edit-tab" type="button" aria-pressed="true">Write</button><button id="preview-tab" type="button" aria-pressed="false">Preview</button><span>Markdown</span></div>
+        <label for="body" class="sr-only">Markdown content</label>
+        <textarea id="body" maxlength="100000" placeholder="What are you learning, building or discovering?"></textarea>
+        <article id="preview" class="markdown" hidden></article>
+        <div class="editor-bottom"><p id="save-status" role="status" class="message"></p><button type="button" id="delete" class="danger" hidden>Delete</button><button type="submit" class="primary" id="save">Save knowledge</button></div>
+      </form>
+    </section>
+  </div>
+</body>
+</html>

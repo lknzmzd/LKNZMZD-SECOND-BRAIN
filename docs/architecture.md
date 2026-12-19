@@ -19,3 +19,12 @@ Future integrations with JARVIS, Life OS and Control Center must use explicit sc
 ## Release gates
 
 Run the test matrix; verify restart persistence, denial of unauthenticated operations and invalid input handling. For remote deployment add HTTPS, secure authentication, backup/restore drills, request limits, log redaction and a threat review. No production deployment is claimed.
+
+
+## v0.2 workspace
+
+The local FastAPI service serves static HTML/CSS/JavaScript from packaged assets. The owner token is held in page memory, never written to browser storage. The UI uses only relative same-origin API endpoints; CSP blocks external scripts, images and connections. The Markdown preview renders a limited subset with programmatic DOM text nodes, not HTML injection.
+
+A transactional migration adds kind, favorite and pinned fields with safe defaults; new activity events are written in the same transaction as mutations. Existing data remains intact. Activity is bounded and stores no note content, and is not an immutable audit log. Conditional mutations reject stale timestamps when supplied, while preserving compatibility with existing clients.
+
+The dashboard is designed for local loopback use. Authorization does not protect against a compromised local device, extensions, or other processes with access to the token or SQLite file.
